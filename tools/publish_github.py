@@ -7,7 +7,7 @@
     python tools/publish_github.py --push           # 先 git push
 """
 from __future__ import annotations
-import argparse, json, os, sys, urllib.error, urllib.request, zipfile
+import argparse, json, os, shutil, subprocess, sys, urllib.error, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -56,11 +56,27 @@ def build_zip(version):
         z.write(os.path.join(ROOT, "模板界面预览.png"),
                 "平台插件开发模板/模板界面预览.png")
         # 示例插件包（二进制，不放进源码树，由 dist/ 提供）
+        # 干净克隆里没有 dist/ 时，现场跑一次模板自带的打包.py 生成，避免分发包缺件
         dist_dir = os.path.join(ROOT, "dist")
-        if os.path.isdir(dist_dir):
-            for f in sorted(os.listdir(dist_dir)):
-                if f.endswith(".zip") and f.startswith("示例插件包_"):
-                    z.write(os.path.join(dist_dir, f), "平台插件开发模板/" + f)
+        os.makedirs(dist_dir, exist_ok=True)
+        ex = [f for f in sorted(os.listdir(dist_dir))
+              if f.endswith(".zip") and f.startswith("示例插件包_")]
+        if not ex:
+            packer = os.path.join(ROOT, "plugin-template", "打包.py")
+            if os.path.isfile(packer):
+                subprocess.run([sys.executable, packer],
+                               cwd=os.path.join(ROOT, "plugin-template"),
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                pdir = os.path.join(ROOT, "plugin-template", "dist")
+                if os.path.isdir(pdir):
+                    for f in sorted(os.listdir(pdir)):
+                        if f.endswith(".zip"):
+                            shutil.copyfile(os.path.join(pdir, f),
+                                           os.path.join(dist_dir, "示例插件包_" + f))
+            ex = [f for f in sorted(os.listdir(dist_dir))
+                  if f.endswith(".zip") and f.startswith("示例插件包_")]
+        for f in ex:
+            z.write(os.path.join(dist_dir, f), "平台插件开发模板/" + f)
     return path
 
 
