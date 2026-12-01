@@ -1,0 +1,14 @@
+{
+  "key": "example",
+  "name": "示例工具",
+  "icon": "🧪",
+  "version": "1.0.0",
+  "desc": "平台插件标准模板：名单批处理（导入 → 逐条处理 → 导出 Excel）",
+  "author": "一合科技",
+  "homepage": "",
+  "repo": "",
+  "update_url": "",
+  "blueprint": "views:bp",
+  "url_prefix": "/p/example",
+  "timeout": 900
+}

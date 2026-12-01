@@ -1,0 +1,6 @@
+# 本插件额外需要的依赖。
+# 平台白名单（已装在服务器上，不用在这里重复）：flask、pymysql、openpyxl、pandas、
+# python-docx、PyMuPDF(fitz)、requests、Pillow、qrcode。
+# 只有用到白名单之外的包时才写进来 —— 且不能是需要 C 编译器的包。
+openpyxl>=3.1
+pymysql>=1.0
