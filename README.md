@@ -12,8 +12,8 @@
 | 位置 | 内容 |
 |---|---|
 | 源码（本仓库，Public） | 模板本体 + 脚手架 + 平台自检脚本 + 说明 |
-| Release 附件 `平台插件开发模板_v<ver>.zip` | 发给开发者的完整分发包（含示例插件包、预览图） |
-| Release 附件 `示例插件包_example-<ver>.zip` | 模板直接打出来的样例，可上传平台验证 |
+| Release 附件 `platform-plugin-template-v<ver>.zip` | 发给开发者的完整分发包（含示例插件包、预览图）。本地同名文件是 `平台插件开发模板_v<ver>.zip`，**上传 Release 时用纯 ASCII 名**，中文名会被 GitHub 改坏 |
+| Release 附件 `example-plugin-v<ver>.zip` | 模板直接打出来的样例插件包，可上传平台验证 |
 
 > 本仓库**不是插件**，根目录没有 `plugin.json`；平台里请装示例插件包，
 > 或用脚手架生成的新插件仓库（那个仓库根目录必须有 `plugin.json`）。

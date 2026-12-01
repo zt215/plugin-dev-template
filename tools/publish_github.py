@@ -103,7 +103,8 @@ def main():
     if not isinstance(d, dict) or "id" not in d:
         print("建 Release 失败:", s, d); sys.exit(1)
     rid = d["id"]
-    for name, src in [("平台插件开发模板_v%s.zip" % version, zp)]:
+    # 附件名必须纯 ASCII：中文名会被 GitHub 转成 _v1.0.0.zip，下载直链不可用
+    for name, src in [("platform-plugin-template-v%s.zip" % version, zp)]:
         s2, assets = api("GET", "/repos/%s/releases/%d/assets" % (REPO, rid), tok=tok)
         if isinstance(assets, list):
             for x in assets:
