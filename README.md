@@ -6,6 +6,7 @@
 - 完整手册：`plugin-template/README.md`
 - 30 秒上手：`从这里开始.md`
 - 界面预览：`模板界面预览.png`
+- **发布到 GitHub 的格式与要求**：`GitHub上传格式与要求.md`（仓库结构、tag / Release 规则、附件名、.gitignore、验收清单）
 
 ## GitHub 上的东西
 

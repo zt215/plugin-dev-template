@@ -114,6 +114,7 @@ def main() -> int:
     print("  3) cd \"%s\"" % dst)
     print("     python 自测.py && python 打包.py")
     print("  4) 平台 → 小工具 → 安装插件，上传 %s-*.zip" % key)
+    print("  5) 要发到 GitHub 供平台安装/更新：先看 GitHub上传格式与要求.md（tag / Release 附件硬要求）")
 
     if args.no_test:
         return 0
